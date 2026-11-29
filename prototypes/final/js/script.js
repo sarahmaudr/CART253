@@ -29,7 +29,7 @@ async function preload() {
  * Creates the canvas and generates the first dream.
 */
 async function setup() {
-    createCanvas(1000, 800);
+    createCanvas(2000, 800);
 
     await preload();
 
@@ -54,13 +54,15 @@ function generateDream() {
     for (let i = 0; i < feeling.sparkles; i++) {
         sparks.push({ x: random(width), y: random(height), size: random(3, 9), speed: random(0.3, 1.5) });
     }
-        currentDream = {
-            location: random(dreams.locations),
-            object: random(dreams.objects),
-            feeling: feeling,
-            decor: decor,       // the clouds, trees or bubbles positions
-            sparks: sparks,     // the sparkles
-        };
+    currentDream = {
+        location: random(dreams.locations),
+        object: random(dreams.objects),
+        object2: random(dreams.objects2),
+        object3: random(dreams.objects3),
+        feeling: feeling,
+        decor: decor,
+        sparks: sparks,
+    };
 }
 
 /**
@@ -73,13 +75,18 @@ function draw() {
 
     drawDoor();
 
-    // The object floats gently up and down
+    // Second object
+    drawObject2(currentDream);
+
+    // Third object
+    drawObject3(currentDream);
+
+    // The main object floats gently up and down
     push();
     translate(width / 2, 350 + sin(frameCount * 0.03) * 12);
     drawObject(currentDream);
     pop();
 
-    //drawFeeling(currentDream);
     //drawText(currentDream);
 }
 
@@ -108,7 +115,7 @@ function drawLocation(dream) {
         for (let d of dream.decor) {
             fill(70, 40, 25);
             rect(d.x - 8, 650 - d.size * 0.5, 16, d.size * 0.5); // trunk
-            fill(40, 130, 70);
+            fill("rgb(3, 50, 30)");
             triangle(d.x - d.size * 0.4, 650 - d.size * 0.4,
                 d.x + d.size * 0.4, 650 - d.size * 0.4,
                 d.x, 650 - d.size * 1.4); // leaves
@@ -123,6 +130,16 @@ function drawLocation(dream) {
         noStroke();
         fill(230, 210, 150);
         rect(0, 720, width, 80); // sand
+    } else if (dream.location.type === "snow") {
+        fill(255, 255, 255);
+        noStroke();
+        for (let d of dream.decor) {
+            ellipse(d.x, d.y, 4); // stars
+        }
+        noStroke();
+        fill(255, 255, 255);
+        ellipse(300, 850, 1600, 450); // mountains
+        ellipse(1500, 850, 1600, 450);
     }
 }
 
@@ -131,20 +148,20 @@ function drawLocation(dream) {
  */
 function drawDoor () {
     push();
-    translate(500, 760); // centered horizontally, lower
+    translate(1000, 760); // centered horizontally, lower
     scale(1.2)
     noStroke();
 
     // Pulsing magical glow
     let pulse = sin(frameCount * 0.05) * 12;
     for (let i = 0; i < 5; i++) {
-        fill(190, 130, 255, 25);
+        fill(190, 130, 255, 40);
         ellipse(0, -140, 170 + i * 35 + pulse, 300 + i * 35 + pulse);
     }
 
     // Magical light on the floor
     fill(200, 150, 255, 80);
-    ellipse(0, 0, 160, 24);
+    ellipse(0, 0, 200, 25);
 
     // Frame
     fill("#2b1450");
@@ -185,21 +202,230 @@ function drawDoor () {
     pop();
 }
 
+/**
+ * Second object: I choose how many and where.
+ * drawX(x, y, s) = x, y: position on the canvas, s: size (1 = normal)
+ */
+function drawObject2(dream) {
+
+    if (dream.object2.shape === "lantern") {
+        drawLantern(150, 140, 0.8);
+        drawLantern(400, 260, 1);
+        drawLantern(620, 110, 0.7);
+        drawLantern(850, 220, 0.9);
+        drawLantern(1150, 120, 0.75);
+        drawLantern(1400, 250, 1);
+        drawLantern(1650, 160, 0.8);
+        drawLantern(1880, 230, 0.7);
+
+    } else if (dream.object2.shape === "feather") {
+        drawFeather(250, 180, 1);
+        drawFeather(560, 300, 0.8);
+        drawFeather(1440, 200, 0.9);
+        drawFeather(1750, 320, 1);
+
+    } else if (dream.object2.shape === "crystal") {
+        drawCrystal(250, 300, 0.7);
+        drawCrystal(425, 405, 0.75);
+        drawCrystal(560, 290, 0.6);
+        drawCrystal(780, 405, 0.75);
+        drawCrystal(950, 250, 0.7);
+        drawCrystal(1220, 420, 0.7);
+        drawCrystal(1350, 210, 0.6);
+        drawCrystal(1550, 300, 0.6);
+        drawCrystal(1750, 205, 0.8);
+       
+
+    } else if (dream.object2.shape === "mushroom") {
+        drawMushroom(150, 735, 0.7);
+        drawMushroom(330, 755, 0.8);
+        drawMushroom(520, 725, 0.6);
+        drawMushroom(700, 760, 0.75);
+        drawMushroom(820, 740, 0.65);
+        drawMushroom(1180, 750, 0.7);
+        drawMushroom(1300, 730, 0.6);
+        drawMushroom(1480, 760, 0.8);
+        drawMushroom(1700, 740, 0.65);
+        drawMushroom(1860, 755, 0.75);
+
+    } else if (dream.object2.shape === "teacup") {
+        drawTeacup(200, 200, 0.9);
+        drawTeacup(700, 330, 0.8);
+        drawTeacup(1300, 260, 1);
+        drawTeacup(1800, 190, 0.8);
+    }
+}
+
+/**
+ * Second object: I choose how many and where.
+ * drawX(x, y, s) = x, y: position on the canvas, s: size (1 = normal)
+ */
+function drawObject3(dream) {
+
+    if (dream.object3.shape === "mushroom") {
+        drawMushroom(150, 735, 0.7);
+        drawMushroom(330, 755, 0.8);
+        drawMushroom(520, 725, 0.6);
+        drawMushroom(700, 760, 0.75);
+        drawMushroom(820, 740, 0.65);
+        drawMushroom(1180, 750, 0.7);
+        drawMushroom(1300, 730, 0.6);
+        drawMushroom(1480, 760, 0.8);
+        drawMushroom(1700, 740, 0.65);
+        drawMushroom(1860, 755, 0.75);
+    }
+}
+
+/** Lantern */
+function drawLantern(x, y, s = 1) {
+    push();
+    translate(x, y + sin(frameCount * 0.03 + x) * 12);
+    scale(s);
+    noStroke();
+
+    // glow
+    for (let i = 0; i < 4; i++) {
+        fill(255, 200, 100, 18);
+        ellipse(0, 0, 110 + i * 25 + sin(frameCount * 0.06) * 8, 110 + i * 25 + sin(frameCount * 0.06) * 8);
+    }
+    // Handle
+    noFill();
+    stroke("#d4af37");
+    strokeWeight(3);
+    arc(0, -55, 40, 40, PI, TWO_PI);
+    noStroke();
+    // Caps and body
+    fill("#d4af37");
+    rect(-22, -55, 44, 10);
+    rect(-22, 35, 44, 10);
+    fill(255, 220, 140, 230);
+    rect(-18, -45, 36, 80);
+    // Flame
+    fill("#ff9a3c");
+    ellipse(0, 5, 14, 24);
+    fill("#fff3a0");
+    ellipse(0, 8, 7, 12);
+
+    pop();
+}
+
+/** Feather */
+function drawFeather(x, y, s = 1) {
+    push();
+    translate(x, y + sin(frameCount * 0.03 + x) * 12);
+    scale(s);
+    noStroke();
+    rotate(-PI / 8);
+
+    fill("#e9d5ff");
+    ellipse(0, 0, 50, 160);
+    fill("#d4b3ff");
+    ellipse(-8, 10, 30, 120);
+    fill("#ff7ad9");
+    ellipse(0, -50, 20, 40);
+    stroke("#951370");
+    strokeWeight(3);
+    line(0, -80, 0, 110); // quill
+
+    pop();
+}
+
+/** Crystal */
+function drawCrystal(x, y, s = 1) {
+    push();
+    translate(x, y + sin(frameCount * 0.03 + x) * 12);
+    scale(s);
+    noStroke();
+
+    // Glow
+    fill(200, 122, 255, 25 + sin(frameCount * 0.05) * 15);
+    ellipse(0, 0, 170, 170);
+    // Facets
+    fill("#c87aff");
+    triangle(-40, -10, 0, -90, 40, -10);
+    fill("#b95be8");
+    quad(-40, -10, 40, -10, 25, 60, -25, 60);
+    fill("#913fc4");
+    triangle(-25, 60, 25, 60, 0, 95);
+    // Shine
+    fill(255, 255, 255, 90);
+    triangle(-40, -10, 0, -90, 0, -10);
+
+    pop();
+}
+
+/** Mushroom (stands still). Its base is about 60 px under y, times s. */
+function drawMushroom(x, y, s = 1) {
+    push();
+    translate(x, y);
+    scale(s);
+    noStroke();
+
+    // Glow
+    fill(150, 255, 200, 25 + sin(frameCount * 0.05) * 12);
+    ellipse(0, 0, 190, 160);
+    // Stem
+    fill("#c5ac63");
+    rect(-15, 0, 30, 60);
+    // Cap
+    fill("#9a0505");
+    arc(0, 5, 150, 120, PI, TWO_PI);
+    rect(-75, 3, 150, 6);
+    // Spots
+    fill("white");
+    ellipse(-30, -25, 22, 22);
+    ellipse(25, -35, 16, 16);
+    ellipse(40, -10, 12, 12);
+
+    pop();
+}
+
+/** Teacup */
+function drawTeacup(x, y, s = 1) {
+    push();
+    translate(x, y + sin(frameCount * 0.03 + x) * 12);
+    scale(s);
+    noStroke();
+
+    // Steam
+    fill(255, 255, 255, 90);
+    for (let i = 0; i < 3; i++) {
+        ellipse(-15 + i * 15 + sin(frameCount * 0.05 + i) * 5, -25 - i * 18, 14, 14);
+    }
+    // Saucer
+    fill("#d8d2b8");
+    ellipse(0, 50, 120, 14);
+    // Cup
+    fill("#f5ecd0");
+    arc(0, 0, 90, 90, 0, PI, CHORD);
+    // Gold band
+    fill("#d4af37");
+    rect(-43, 8, 86, 6);
+    // Handle
+    noFill();
+    stroke("#f5ecd0");
+    strokeWeight(6);
+    arc(45, 18, 36, 30, -HALF_PI, HALF_PI);
+
+    pop();
+}
+
+
 function drawObject(dream) {
     
     if (dream.object.shape === "whale") {
         //Whale
         push();
-        translate(-60, -80);
+        translate(-60, -150);
         noStroke();
 
         // Tail (two triangles make the fork)
-        fill("#16424a");
+        fill("#09515e");
         triangle(190,-10, 310, -80, 295, 20);   // upper fluke
         triangle(190, 10, 310, 80, 295, -20);     // lower fluke
 
         // Body
-        fill("#16424a");
+        fill("#09515e");
         ellipse(0, 0, 340, 180);
 
         // Narrow part of the body leading to the tail
@@ -207,11 +433,20 @@ function drawObject(dream) {
 
         // Belly (lighter bottom half)
         fill("#e8f1f8");
-        arc(-20, 5, 290, 160, 0, PI, CHORD);
+        arc(15, 15, 400, 160, 0, PI, CHORD);
+
+        // lines on the belly
+        push();
+        strokeWeight(5);
+        stroke("#1f8fa3");
+        line(-155, 55, 100, 55);
+        line(-130, 70, 80, 70);
+        line(-85, 85, 60, 85);
+        pop();
 
         // Flipper
-        fill("#16424a");
-        ellipse(-20, 60, 100, 40);
+        fill("#09515e");
+        ellipse(-20, 50, 100, 40);
 
         // Eye
         fill("black");
@@ -220,17 +455,17 @@ function drawObject(dream) {
         ellipse(-113, -17, 4, 4);
 
         // Water spout
-        fill(255, 255, 255, 200);
-        ellipse(20, -75, 14, 22);
-        ellipse(-10, -65, 14, 14);
-        ellipse(50, -60, 14, 14);
+        fill(255, 255, 255);
+        ellipse(-20, -125, 14, 22);
+        ellipse(-40, -105, 14, 14);
+        ellipse(5, -105, 14, 14);
 
         pop();
 
     } else if (currentDream.object.shape === "clock") {
         // Clock
         push();
-        translate(-280, 150); // left and lower
+        translate(-350, 150);
         noStroke();
 
         // Base
@@ -287,7 +522,7 @@ function drawObject(dream) {
     } else if (dream.object.shape === "moon") {
         // Moon
         push();
-        translate(280, -150);
+        translate(300, -150);
         noStroke();
 
         // Full moon
@@ -316,17 +551,11 @@ function drawObject(dream) {
     } else if (dream.object.shape === "butterfly") {
         // Butterfly
         push();
-        translate(-250, -100);
+        translate(-450, 50);
         noStroke();
 
         // Wings flap by squeezing the width of the wings
         let flap = 0.75 + sin(frameCount * 0.1) * 0.25;
-
-        // Glow
-        for (let i = 0; i < 4; i++) {
-            fill(255, 180, 255, 18);
-            ellipse(0, 0, 260 + i * 40, 260 + i * 40);
-        }
 
         // Upper wings (big)
         fill("#2c5786");
@@ -366,8 +595,8 @@ function drawObject(dream) {
         pop();
     }
     else if (dream.object.shape === "mirror") {
-        drawMirror(-250, 203, 0.9);  // left
-        drawMirror(250, 203, 0.9);   // right
+        drawMirror(-350, 203, 0.9);  // left
+        drawMirror(350, 203, 0.9);   // right
     }
 }
 
@@ -432,3 +661,4 @@ function drawMirror(x, y, s = 1) {
 
     pop();
 }
+

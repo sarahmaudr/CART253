@@ -1,9 +1,10 @@
 {
     "description": "Create your own dreams",
     "locations": [
-        { "name": "Above the clouds", "type": "clouds", "background": [255, 200, 225] },
-        { "name": "An enchanted forest", "type": "forest", "background": [170, 225, 190] },
-        { "name": "Deep beneath the ocean", "type": "ocean", "background": [120, 190, 235] }
+        { "name": "Above the clouds", "type": "clouds", "background": [138, 74, 107] },
+        { "name": "An enchanted forest", "type": "forest", "background": [79, 130, 111] },
+        { "name": "Deep beneath the ocean", "type": "ocean", "background": [37, 101, 204] },
+        { "name": "Magical snow", "type": "snow", "background": [1, 5, 40] }
     ],
     "objects": [
         { "name": "A flying whale", "shape": "whale" },
@@ -12,12 +13,14 @@
         { "name": "A giant butterfly", "shape": "butterfly" },
         { "name": "A mysterious mirror", "shape": "mirror" }
     ],
-    "feelings": [
-        { "name": "Wonder", "tint": [255, 230, 120], "sparkles": 40 },
-        { "name": "Mystery", "tint": [90, 60, 150], "sparkles": 15 },
-        { "name": "Curiosity", "tint": [255, 160, 90], "sparkles": 25 },
-        { "name": "Nostalgia", "tint": [200, 150, 110], "sparkles": 10 },
-        { "name": "Serenity", "tint": [150, 220, 220], "sparkles": 20 },
-        { "name": "Fear", "tint": [40, 0, 40], "sparkles": 5 }
+    "objects2": [
+        { "name": "Glowing lanterns",  "shape": "lantern" },
+        { "name": "Drifting feathers", "shape": "feather" },
+        { "name": "Singing crystals",  "shape": "crystal" },
+        { "name": "Floating teacups",  "shape": "teacup" }
+    ],
+    "objects3": [
+        { "name": "Glowing mushrooms", "shape": "mushroom" }
     ]
 }
+
