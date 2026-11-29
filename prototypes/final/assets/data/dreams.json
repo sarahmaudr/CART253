@@ -9,18 +9,20 @@
     "objects": [
         { "name": "A flying whale", "shape": "whale" },
         { "name": "A glowing clock", "shape": "clock" },
-        { "name": "A floating staircase", "shape": "moon" },
+        { "name": "A floating moon", "shape": "moon" },
         { "name": "A giant butterfly", "shape": "butterfly" },
         { "name": "A mysterious mirror", "shape": "mirror" }
     ],
     "objects2": [
-        { "name": "Glowing lanterns",  "shape": "lantern" },
+        { "name": "Glowing lanterns", "shape": "lantern" },
         { "name": "Drifting feathers", "shape": "feather" },
-        { "name": "Singing crystals",  "shape": "crystal" },
-        { "name": "Floating teacups",  "shape": "teacup" }
+        { "name": "Singing crystals", "shape": "crystal" },
+        { "name": "Floating teacups", "shape": "teacup" }
     ],
     "objects3": [
-        { "name": "Glowing mushrooms", "shape": "mushroom" }
+        { "name": "Glowing mushrooms", "shape": "mushroom" },
+        { "name": "Glowing flowers", "shape": "flower" },
+        { "name": "Magic candles", "shape": "candle" }
     ]
 }
 

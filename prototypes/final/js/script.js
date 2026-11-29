@@ -1,9 +1,16 @@
 /**
- * Dream generator
+ * The Dreamkeeper's Door
  * Sarah-Maude Roy
  * 
- * An interactive piece that builds a random, illustrated dream every time you click. Each dream combines a place, 
- * a strange object and a feeling, and each one is drawn on screen.
+ * An interactive piece that builds a random, illustrated dream every time you click.
+ * Each dream combines a place (above the clouds, an enchanted forest, deep beneath
+ * the ocean, magical snow), a large central object that floats gently (a whale, a
+ * clock, a moon, a butterfly or a pair of mirrors) and a group of smaller magical objects
+ * scattered in the air or on the ground.
+ * 
+ * A magical door is always at the center of the scene, waiting to be unlocked.
+ * 
+ * The content of each category is loaded from a JSON file.
  * 
  * Uses:
  * p5.js
@@ -41,27 +48,18 @@ async function setup() {
  * Randomly selects one element from each category.
  */
 function generateDream() {
-    let feeling = random(dreams.feelings);
-
     // Random positions for the background decoration (clouds, trees, bubbles)
     let decor = [];
     for (let i = 0; i < 10; i++) {
         decor.push({ x: random(width), y: random(height * 0.7), size: random(50, 140) });
     }
 
-    // Random sparkles, as many as the feeling asks for in the JSON
-    let sparks = [];
-    for (let i = 0; i < feeling.sparkles; i++) {
-        sparks.push({ x: random(width), y: random(height), size: random(3, 9), speed: random(0.3, 1.5) });
-    }
     currentDream = {
         location: random(dreams.locations),
         object: random(dreams.objects),
         object2: random(dreams.objects2),
         object3: random(dreams.objects3),
-        feeling: feeling,
         decor: decor,
-        sparks: sparks,
     };
 }
 
@@ -86,12 +84,10 @@ function draw() {
     translate(width / 2, 350 + sin(frameCount * 0.03) * 12);
     drawObject(currentDream);
     pop();
-
-    //drawText(currentDream);
 }
 
 /**
- * Generates a new random dream when the mouse is clicked.
+ * Generates a new random dream when the mouse is clicked. (this is temporary)
  */
 function mousePressed() {
     generateDream();
@@ -128,7 +124,7 @@ function drawLocation(dream) {
             ellipse(d.x, d.y, d.size * 0.4); // bubbles
         }
         noStroke();
-        fill(230, 210, 150);
+        fill(156, 135, 72);
         rect(0, 720, width, 80); // sand
     } else if (dream.location.type === "snow") {
         fill(255, 255, 255);
@@ -138,8 +134,8 @@ function drawLocation(dream) {
         }
         noStroke();
         fill(255, 255, 255);
-        ellipse(300, 850, 1600, 450); // mountains
-        ellipse(1500, 850, 1600, 450);
+        ellipse(500, 950, 1600, 450); // mountains
+        ellipse(1500, 950, 1600, 450);
     }
 }
 
@@ -148,11 +144,11 @@ function drawLocation(dream) {
  */
 function drawDoor () {
     push();
-    translate(1000, 760); // centered horizontally, lower
+    translate(1000, 760); // centered 
     scale(1.2)
     noStroke();
 
-    // Pulsing magical glow
+    // Magical glow
     let pulse = sin(frameCount * 0.05) * 12;
     for (let i = 0; i < 5; i++) {
         fill(190, 130, 255, 40);
@@ -203,8 +199,7 @@ function drawDoor () {
 }
 
 /**
- * Second object: I choose how many and where.
- * drawX(x, y, s) = x, y: position on the canvas, s: size (1 = normal)
+ * Second objects
  */
 function drawObject2(dream) {
 
@@ -257,8 +252,7 @@ function drawObject2(dream) {
 }
 
 /**
- * Second object: I choose how many and where.
- * drawX(x, y, s) = x, y: position on the canvas, s: size (1 = normal)
+ * Third objects: magical things on the ground
  */
 function drawObject3(dream) {
 
@@ -273,6 +267,32 @@ function drawObject3(dream) {
         drawMushroom(1480, 760, 0.8);
         drawMushroom(1700, 740, 0.65);
         drawMushroom(1860, 755, 0.75);
+
+    } else if (dream.object3.shape === "flower") {
+        drawFlower(120, 760, 0.9);
+        drawFlower(260, 785, 1);
+        drawFlower(400, 750, 0.8);
+        drawFlower(560, 780, 1);
+        drawFlower(700, 745, 0.8);
+        drawFlower(820, 775, 0.9);
+        drawFlower(1180, 770, 0.9);
+        drawFlower(1310, 745, 0.8);
+        drawFlower(1450, 785, 1);
+        drawFlower(1600, 755, 0.85);
+        drawFlower(1740, 780, 1);
+        drawFlower(1880, 750, 0.8);
+
+    } else if (dream.object3.shape === "candle") {
+        drawCandle(140, 765, 0.9);
+        drawCandle(300, 785, 1);
+        drawCandle(470, 750, 0.8);
+        drawCandle(640, 780, 1);
+        drawCandle(800, 755, 0.85);
+        drawCandle(1200, 775, 0.9);
+        drawCandle(1370, 750, 0.8);
+        drawCandle(1540, 785, 1);
+        drawCandle(1710, 760, 0.85);
+        drawCandle(1870, 780, 0.9);
     }
 }
 
@@ -354,32 +374,6 @@ function drawCrystal(x, y, s = 1) {
     pop();
 }
 
-/** Mushroom (stands still). Its base is about 60 px under y, times s. */
-function drawMushroom(x, y, s = 1) {
-    push();
-    translate(x, y);
-    scale(s);
-    noStroke();
-
-    // Glow
-    fill(150, 255, 200, 25 + sin(frameCount * 0.05) * 12);
-    ellipse(0, 0, 190, 160);
-    // Stem
-    fill("#c5ac63");
-    rect(-15, 0, 30, 60);
-    // Cap
-    fill("#9a0505");
-    arc(0, 5, 150, 120, PI, TWO_PI);
-    rect(-75, 3, 150, 6);
-    // Spots
-    fill("white");
-    ellipse(-30, -25, 22, 22);
-    ellipse(25, -35, 16, 16);
-    ellipse(40, -10, 12, 12);
-
-    pop();
-}
-
 /** Teacup */
 function drawTeacup(x, y, s = 1) {
     push();
@@ -406,6 +400,99 @@ function drawTeacup(x, y, s = 1) {
     stroke("#f5ecd0");
     strokeWeight(6);
     arc(45, 18, 36, 30, -HALF_PI, HALF_PI);
+
+    pop();
+}
+
+/** Mushroom */
+function drawMushroom(x, y, s = 1) {
+    push();
+    translate(x, y);
+    scale(s);
+    noStroke();
+
+    // Glow
+    fill(150, 255, 200, 25 + sin(frameCount * 0.05) * 12);
+    ellipse(0, 0, 190, 160);
+    // Stem
+    fill("#decc95");
+    rect(-15, 0, 30, 60);
+    // Cap
+    fill("#9a0505");
+    arc(0, 5, 150, 120, PI, TWO_PI);
+    rect(-75, 3, 150, 6);
+    // Spots
+    fill("white");
+    ellipse(-30, -25, 22, 22);
+    ellipse(25, -35, 16, 16);
+    ellipse(40, -10, 12, 12);
+
+    pop();
+}
+
+/** Flower */
+function drawFlower(x, y, s = 1) {
+    push();
+    translate(x, y);
+    scale(s);
+    noStroke();
+
+    // Stem and leaves
+    stroke("#2e8b57");
+    strokeWeight(4);
+    line(0, 0, 0, -80);
+    noStroke();
+    fill("#2e8b57");
+    ellipse(-14, -30, 26, 12);
+    ellipse(14, -45, 26, 12);
+
+    // Glow
+    fill(255, 150, 230, 30 + sin(frameCount * 0.05 + x) * 15);
+    ellipse(0, -85, 110, 110);
+
+    // Petals
+    fill("#f500a3");
+    for (let i = 0; i < 6; i++) {
+        push();
+        translate(0, -85);
+        rotate(i * TWO_PI / 6);
+        ellipse(0, -18, 16, 32);
+        pop();
+    }
+
+    // Center
+    fill("#f4fc12");
+    ellipse(0, -85, 18, 18);
+
+    pop();
+}
+
+/** Candle */
+function drawCandle(x, y, s = 1) {
+    push();
+    translate(x, y);
+    scale(s);
+    noStroke();
+
+    // Halo
+    fill(255, 200, 100, 22 + sin(frameCount * 0.1 + x) * 8);
+    ellipse(0, -72, 110, 110);
+
+    // Holder and wax
+    fill("#d4af37");
+    ellipse(0, -2, 54, 12);
+    fill("#f5ecd0");
+    rect(-11, -60, 22, 58);
+
+    // Drip
+    ellipse(-11, -54, 8, 16);
+
+    // Flame
+    let flicker = sin(frameCount * 0.2 + x) * 2;
+    fill("#ff9a3c");
+    ellipse(flicker, -73, 12, 24);
+    fill("#fff3a0");
+    ellipse(flicker, -70, 6, 12);
 
     pop();
 }
@@ -472,11 +559,11 @@ function drawObject(dream) {
         fill("#4a2c17");
         rect(-70, 150, 140, 30);
 
-        // Main body (the tall case)
+        // Main body
         fill("#6b3f1f");
         rect(-55, -60, 110, 215);
 
-        // Glass door on the lower part (shows the pendulum)
+        // Glass door on the lower part
         fill("#2e1a0d");
         rect(-35, 55, 70, 85);
 
@@ -499,7 +586,7 @@ function drawObject(dream) {
         fill("#f5ecd0");
         ellipse(0, -100, 85, 85);
 
-        // Hour marks (12, 3, 6, 9)
+        // Hour marks
         fill("black");
         ellipse(0, -137, 5, 5);
         ellipse(37, -100, 5, 5);
@@ -601,7 +688,7 @@ function drawObject(dream) {
 }
 
 /**
- * Draws an old ornate mirror (static, no glow).
+ * Draws an old mirror.
  * x, y = center of the mirror, s = size (1 = normal)
  */
 function drawMirror(x, y, s = 1) {
@@ -624,7 +711,7 @@ function drawMirror(x, y, s = 1) {
     rect(-92, -170, 184, 335);
     arc(0, -170, 184, 184, PI, TWO_PI);
 
-    // Dark carved rim around the glass
+    // Dark rim around the glass
     fill("#5a4010");
     rect(-74, -170, 148, 335);
     arc(0, -170, 148, 148, PI, TWO_PI);
@@ -654,7 +741,7 @@ function drawMirror(x, y, s = 1) {
     rect(-66, -170, 132, 330);
     arc(0, -170, 132, 132, PI, TWO_PI);
 
-    // Fixed light streaks on the glass
+    // Light streaks on the glass
     fill(255, 255, 255, 75);
     quad(-50, -150, -28, -150, 22, 100, 0, 100);
     quad(-18, -150, -8, -150, 42, 100, 32, 100);

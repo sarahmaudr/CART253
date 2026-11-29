@@ -1,18 +1,19 @@
-# Dream generator
+# The Dreamkeeper's Door
 
 Sarah-Maude Roy
 
 ## Description
 
-Click to generate a random dream, drawn with code. Each dream combines a place, a strange object and a feeling.
+Click to generate a random dream, drawn with code. Each dream combines a place and strange objects.
 
-![Website Preview](assets/images/finalWeek1.png)
+![Website Preview](assets/images/bannerFinal.png)
 - [Running Prototype](https://sarahmaudr.github.io/CART253/prototypes/final)
 - [Code Repository](https://github.com/sarahmaudr/CART253/blob/main/prototypes/final/js/script.js)
 
 
 ## Useful links
 * [Reflective Journal](journal.md)
+* [Presentation](docs/Dreamkeeper_Presentation.pdf)
 
 ## Attribution
 

@@ -42,13 +42,26 @@ Next, I want to build the hidden key.
 ![Website Preview](assets/images/finalWeek2.png)
 
 ## Week 3
+This week I changed the project's direction. Last week the dream had a place, an object and a feeling. This week I tried to make the feelings visible, and I ended up removing them and building a more complexe scene instead.
 
+I started by coding the feelings. I added a type to each one in the JSON, like the shape I use for objects, and wrote a function with a different effect for each feeling: golden sparkles for wonder, fog for mystery, falling dust for nostalgia, and so on. It worked, but I thought it was ugly. It covered the scenes I had drawn and didn't feel magical. I decided to remove the feelings completely. That meant cleaning up generateDream() and the project description, since the sparkles and tint were no longer used. It was a good reminder that a feature that works isn't always a feature that belongs in the project.
 
+Instead, I added small objects around the big one. The main object is still the whale, clock, moon, butterfly or mirror, but each dream now also gets a group of smaller magical objects, picked from objects2 in the JSON: lanterns, feathers, crystals and teacups that float in the air. I then added objects3 for objects on the ground. That list has mushrooms, glowing flowers and candles. All of them are still drawn with basic shapes only.
 
-![Website Preview](images/)
+My first version placed the copies randomly with a loop, but they ended up in the wrong spots (random spots). The mushrooms floated in the forest and the lanterns were spread over the whole screen. I realised that I wanted control over the composition, so I switched to the same approach as my mirrors. Each object is a function with x, y and s parameters, and I write one call per copy. The JSON only says which category is chosen, and the code decides where things go. I like that division, because I can add more copies by adding one line, and I can add a new object by adding one entry and one function.
+
+I also ran into several bugs. The program crashed because feeling was never declared in generateDream(). I had also picked object2 twice, so the drawing and the stored data didn't match. Later I deleted the feelings from my JSON but the code still read them, which would have crashed it again. Most of these happened because I changed one part of the code and forgot another part that depended on it.
+
+Outside the canvas, I styled the page with CSS (a drifting purple background, stars and a glowing frame) and made a presentation for the final presentation.
+
+What I find difficult is keeping the JSON and the code in sync. The names and shapes have to match exactly, and one typo means nothing is drawn.
+
+Next I want to build the hidden key that the user has to find and drag onto the door.
+
+![Website Preview](assets/images/finalWeek3.png)
 
 ## Week 4
 
 
 
-![Website Preview](images/)
+![Website Preview](assets/images)
