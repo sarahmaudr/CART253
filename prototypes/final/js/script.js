@@ -2,7 +2,7 @@
  * The Dreamkeeper's Door
  * Sarah-Maude Roy
  * 
- * An interactive piece that builds a random, illustrated dream every time you click.
+ * An interactive piece that builds a random, illustrated dream every time the door opens.
  * Each dream combines a place (above the clouds, an enchanted forest, deep beneath
  * the ocean, magical snow), a large central object that floats gently (a whale, a
  * clock, a moon, a butterfly or a pair of mirrors) and a group of smaller magical objects
@@ -864,7 +864,7 @@ function drawKey() {
         stroke("#d4af37");
         strokeWeight(6);
         ellipse(hiddenKey.x - 20, hiddenKey.y, 25, 25);
-        
+
         // Shaft and teeth
         noStroke();
         fill("#d4af37");

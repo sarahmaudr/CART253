@@ -4,7 +4,7 @@ Sarah-Maude Roy
 
 ## Description
 
-Click to generate a random dream, drawn with code. Each dream combines a place and strange objects.
+Find the hidden key and drag it over the door knob to generate a new random dream.
 
 ![Website Preview](assets/images/bannerFinal.png)
 - [Running Prototype](https://sarahmaudr.github.io/CART253/prototypes/final)
