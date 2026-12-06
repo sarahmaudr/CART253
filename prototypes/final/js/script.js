@@ -28,8 +28,13 @@ let currentDream = null;
 // The hidden key 
 let hiddenKey = { x: 0, y: 0, found: false, dragging: false };
 
-// The door knob 
+// The door knob position on the canvas
 let doorKnob = { x: 1048, y: 640 };
+
+// Door opening: 0 = closed, 1 = fully open
+let doorOpen = 0;
+// True while the door is opening after the key overlap
+let doorOpening = false;
 
 /**
  * Loads the dreams from the JSON file.
@@ -51,7 +56,7 @@ async function setup() {
 }
 
 /**
- * Randomly selects one element from each category.
+ * Randomly selects one element from each category of the JSON, creates the background elements and hides the key.
  */
 function generateDream() {
     // Random positions for the background decoration (clouds, trees, bubbles)
@@ -83,15 +88,27 @@ function draw() {
     background(currentDream.location.background);
     drawLocation(currentDream);
 
+    // The door opens a little more every frame. Once it is fully open, it close again.
+    if (doorOpening) {
+        doorOpen += 0.02;
+        if (doorOpen >= 1) {
+            doorOpen = 0;
+            doorOpening = false;
+            generateDream();
+        }
+    }
+
+    // Permanent door
     drawDoor();
 
-    // Second object
+    // Small objects floating
     drawObject2(currentDream);
 
-    // Third object
+    // Small objects on the ground
     drawObject3(currentDream);
 
     // The main object floats gently up and down
+    // The origin is moved to the center, so its shapes are drawn around (0, 0).
     push();
     translate(width / 2, 350 + sin(frameCount * 0.03) * 12);
     drawObject(currentDream);
@@ -102,23 +119,29 @@ function draw() {
         hiddenKey.x = mouseX;
         hiddenKey.y = mouseY;
     }
+
+    // The hidden key
     drawKey();
 }
 
+/**
+ * Grabs the key if the mouse is pressed on it
+ */
 function mousePressed() {
-    // Grab the key if the mouse is on it
     if (dist(mouseX, mouseY, hiddenKey.x, hiddenKey.y) < 40) {
         hiddenKey.found = true;
         hiddenKey.dragging = true;
     }
 }
 
+/**
+ * If the key is dropped on the door knob, the door opens.
+ */
 function mouseReleased() {
     hiddenKey.dragging = false;
 
-    // If the key is dropped on the door knob, start a new dream
     if (dist(hiddenKey.x, hiddenKey.y, doorKnob.x, doorKnob.y) < 40) {
-        generateDream();
+        doorOpening = true;
     }
 }
 
@@ -131,7 +154,7 @@ function drawLocation(dream) {
     if (dream.location.type === "clouds") {
         fill(255, 255, 255, 200);
         for (let d of dream.decor) {
-            ellipse(d.x, d.y, d.size * 1.5, d.size * 0.6);
+            ellipse(d.x, d.y, d.size * 1.5, d.size * 0.6); // clouds
             ellipse(d.x + d.size * 0.3, d.y - d.size * 0.15, d.size, d.size * 0.6);
         }
     } else if (dream.location.type === "forest") {
@@ -169,7 +192,8 @@ function drawLocation(dream) {
 }
 
 /**
- *  Draws a permanent magical door
+ * Draws a permanent magical door
+ * When doorOpen goes from 0 to 1, the door opens.
  */
 function drawDoor () {
     push();
@@ -193,6 +217,17 @@ function drawDoor () {
     rect(-72, -232, 144, 232);
     arc(0, -232, 144, 144, PI, TWO_PI);
 
+    // Dark behind the door
+    fill(0, 0, 0);
+    rect(-60, -220, 120, 220);
+    arc(0, -220, 120, 120, PI, TWO_PI);
+
+    // The door gets narrower as it opens
+    push();
+    translate(-60, 0);
+    scale(1 - doorOpen, 1);
+    translate(60, 0);
+
     // Door
     fill("#6a3fb5");
     rect(-60, -220, 120, 220);
@@ -215,6 +250,8 @@ function drawDoor () {
     fill("#d4af37");
     ellipse(40, -100, 14, 14);
 
+    pop();
+
     // Twinkling sparkles around the door
     let twinkle = 150 + sin(frameCount * 0.1) * 100;
     fill(255, 255, 255, twinkle);
@@ -228,7 +265,7 @@ function drawDoor () {
 }
 
 /**
- * Second objects
+ * Draws the second objects (small magical things floating in the air).
  */
 function drawObject2(dream) {
 
@@ -281,7 +318,7 @@ function drawObject2(dream) {
 }
 
 /**
- * Third objects: magical things on the ground
+ * Draws the third objects (small magical things standing on the ground).
  */
 function drawObject3(dream) {
 
@@ -325,9 +362,12 @@ function drawObject3(dream) {
     }
 }
 
-/** Lantern */
+/** 
+ * Draws a glowing lantern that floats up and down
+ */
 function drawLantern(x, y, s = 1) {
     push();
+    // floating movement 
     translate(x, y + sin(frameCount * 0.03 + x) * 12);
     scale(s);
     noStroke();
@@ -337,18 +377,21 @@ function drawLantern(x, y, s = 1) {
         fill(255, 200, 100, 18);
         ellipse(0, 0, 110 + i * 25 + sin(frameCount * 0.06) * 8, 110 + i * 25 + sin(frameCount * 0.06) * 8);
     }
+
     // Handle
     noFill();
     stroke("#d4af37");
     strokeWeight(3);
     arc(0, -55, 40, 40, PI, TWO_PI);
     noStroke();
+
     // Caps and body
     fill("#d4af37");
     rect(-22, -55, 44, 10);
     rect(-22, 35, 44, 10);
     fill(255, 220, 140, 230);
     rect(-18, -45, 36, 80);
+    
     // Flame
     fill("#ff9a3c");
     ellipse(0, 5, 14, 24);
@@ -358,7 +401,9 @@ function drawLantern(x, y, s = 1) {
     pop();
 }
 
-/** Feather */
+/**  
+ * Draws a feather that floats up and down.
+*/
 function drawFeather(x, y, s = 1) {
     push();
     translate(x, y + sin(frameCount * 0.03 + x) * 12);
@@ -366,20 +411,25 @@ function drawFeather(x, y, s = 1) {
     noStroke();
     rotate(-PI / 8);
 
+    // feather
     fill("#e9d5ff");
     ellipse(0, 0, 50, 160);
     fill("#d4b3ff");
     ellipse(-8, 10, 30, 120);
     fill("#ff7ad9");
     ellipse(0, -50, 20, 40);
+
+    // Quill
     stroke("#951370");
     strokeWeight(3);
-    line(0, -80, 0, 110); // quill
+    line(0, -80, 0, 110);
 
     pop();
 }
 
-/** Crystal */
+/**  
+ * Draws a glowing crystal that floats up and down.
+*/
 function drawCrystal(x, y, s = 1) {
     push();
     translate(x, y + sin(frameCount * 0.03 + x) * 12);
@@ -389,6 +439,7 @@ function drawCrystal(x, y, s = 1) {
     // Glow
     fill(200, 122, 255, 25 + sin(frameCount * 0.05) * 15);
     ellipse(0, 0, 170, 170);
+
     // Facets
     fill("#c87aff");
     triangle(-40, -10, 0, -90, 40, -10);
@@ -396,6 +447,7 @@ function drawCrystal(x, y, s = 1) {
     quad(-40, -10, 40, -10, 25, 60, -25, 60);
     fill("#913fc4");
     triangle(-25, 60, 25, 60, 0, 95);
+
     // Shine
     fill(255, 255, 255, 90);
     triangle(-40, -10, 0, -90, 0, -10);
@@ -403,7 +455,9 @@ function drawCrystal(x, y, s = 1) {
     pop();
 }
 
-/** Teacup */
+/**  
+ * Draws a teacup on a saucer with steam and it floats up and down.
+*/
 function drawTeacup(x, y, s = 1) {
     push();
     translate(x, y + sin(frameCount * 0.03 + x) * 12);
@@ -415,15 +469,19 @@ function drawTeacup(x, y, s = 1) {
     for (let i = 0; i < 3; i++) {
         ellipse(-15 + i * 15 + sin(frameCount * 0.05 + i) * 5, -25 - i * 18, 14, 14);
     }
+
     // Saucer
     fill("#d8d2b8");
     ellipse(0, 50, 120, 14);
+
     // Cup
     fill("#f5ecd0");
     arc(0, 0, 90, 90, 0, PI, CHORD);
+
     // Gold band
     fill("#d4af37");
     rect(-43, 8, 86, 6);
+
     // Handle
     noFill();
     stroke("#f5ecd0");
@@ -433,7 +491,9 @@ function drawTeacup(x, y, s = 1) {
     pop();
 }
 
-/** Mushroom */
+/**  
+ * Draws a glowing mushroom.
+*/
 function drawMushroom(x, y, s = 1) {
     push();
     translate(x, y);
@@ -443,13 +503,16 @@ function drawMushroom(x, y, s = 1) {
     // Glow
     fill(150, 255, 200, 25 + sin(frameCount * 0.05) * 12);
     ellipse(0, 0, 190, 160);
+
     // Stem
     fill("#decc95");
     rect(-15, 0, 30, 60);
+
     // Cap
     fill("#9a0505");
     arc(0, 5, 150, 120, PI, TWO_PI);
     rect(-75, 3, 150, 6);
+
     // Spots
     fill("white");
     ellipse(-30, -25, 22, 22);
@@ -459,7 +522,9 @@ function drawMushroom(x, y, s = 1) {
     pop();
 }
 
-/** Flower */
+/**  
+ * Draws a glowing flower.
+*/
 function drawFlower(x, y, s = 1) {
     push();
     translate(x, y);
@@ -496,7 +561,9 @@ function drawFlower(x, y, s = 1) {
     pop();
 }
 
-/** Candle */
+/** 
+ * Draws a candle with a flickering flame.
+ */
 function drawCandle(x, y, s = 1) {
     push();
     translate(x, y);
@@ -526,7 +593,11 @@ function drawCandle(x, y, s = 1) {
     pop();
 }
 
-
+/**
+ * Draws the main object of the dream.
+ * It is called from draw() after moving the origin to the center,
+ * so every shape here is drawn around (0, 0) and floats up and down.
+ */
 function drawObject(dream) {
     
     if (dream.object.shape === "whale") {
@@ -535,7 +606,7 @@ function drawObject(dream) {
         translate(-60, -150);
         noStroke();
 
-        // Tail (two triangles make the fork)
+        // Tail
         fill("#09515e");
         triangle(190,-10, 310, -80, 295, 20);   // upper fluke
         triangle(190, 10, 310, 80, 295, -20);     // lower fluke
@@ -547,11 +618,11 @@ function drawObject(dream) {
         // Narrow part of the body leading to the tail
         ellipse(40, 0, 390, 160);
 
-        // Belly (lighter bottom half)
+        // Belly 
         fill("#e8f1f8");
         arc(15, 15, 400, 160, 0, PI, CHORD);
 
-        // lines on the belly
+        // Lines on the belly
         push();
         strokeWeight(5);
         stroke("#1f8fa3");
@@ -579,7 +650,7 @@ function drawObject(dream) {
         pop();
 
     } else if (currentDream.object.shape === "clock") {
-        // Clock
+        // Grandfather clock
         push();
         translate(-350, 150);
         noStroke();
@@ -604,7 +675,7 @@ function drawObject(dream) {
         fill("#d4af37");
         ellipse(0, 115, 24, 24);
 
-        // Head of the clock (top part, wider than the body)
+        // Head of the clock
         fill("#4a2c17");
         rect(-65, -150, 130, 100);
 
@@ -636,12 +707,12 @@ function drawObject(dream) {
         pop();
 
     } else if (dream.object.shape === "moon") {
-        // Moon
+        // Full moon
         push();
         translate(300, -150);
         noStroke();
 
-        // Full moon
+        // Moon
         fill("#c0c0bf");
         ellipse(0, 0, 320, 320);
 
@@ -683,7 +754,7 @@ function drawObject(dream) {
         ellipse(-60 * flap, 65, 150 * flap, 110);
         ellipse(60 * flap, 65, 150 * flap, 110);
 
-        // Wing patterns in the middle
+        // Wing patterns in the middle of the wings
         fill(230, 150, 50);
         ellipse(-85 * flap, -50, 90 * flap, 70);
         ellipse(85 * flap, -50, 90 * flap, 70);
@@ -711,6 +782,7 @@ function drawObject(dream) {
         pop();
     }
     else if (dream.object.shape === "mirror") {
+        // Two big mirrors on each side of the door
         drawMirror(-350, 203, 0.9);  // left
         drawMirror(350, 203, 0.9);   // right
     }
@@ -718,7 +790,7 @@ function drawObject(dream) {
 
 /**
  * Draws an old mirror.
- * x, y = center of the mirror, s = size (1 = normal)
+ * x, y = center of the mirror, s = size
  */
 function drawMirror(x, y, s = 1) {
     push();
@@ -730,7 +802,7 @@ function drawMirror(x, y, s = 1) {
     fill("#5a4010");
     rect(-110, 165, 220, 32);
 
-    // Outer frame (dark old wood, arched top)
+    // Outer frame (dark arched top)
     fill("#4a3410");
     rect(-100, -170, 200, 340);
     arc(0, -170, 200, 200, PI, TWO_PI);
@@ -779,9 +851,10 @@ function drawMirror(x, y, s = 1) {
 }
 
 /**
- * The key only appears when the mouse is close (or once it has been found)
+ * Draws the key that only appears when the mouse is close
  */
 function drawKey() {
+    // Distance between the mouse and key
     let d = dist(mouseX, mouseY, hiddenKey.x, hiddenKey.y);
 
     if (d < 120 || hiddenKey.found) {
@@ -791,6 +864,7 @@ function drawKey() {
         stroke("#d4af37");
         strokeWeight(6);
         ellipse(hiddenKey.x - 20, hiddenKey.y, 25, 25);
+        
         // Shaft and teeth
         noStroke();
         fill("#d4af37");
