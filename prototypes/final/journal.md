@@ -61,7 +61,18 @@ Next I want to build the hidden key that the user has to find and drag onto the 
 ![Website Preview](assets/images/finalWeek3.png)
 
 ## Week 4
+This week I added the hidden key and turned the project into a small game. Until now every click made a new dream. Now the door is the way into the next dream, and the player has to find the key to open it. I also renamed the project The Dreamkeeper's Door, because the door became the center of the experience.
 
+The key is hidden at a random position in every dream, and it only shows up when the mouse gets close to it. In the code this is one dist() check between the mouse and the key. Once the player grabs the key, a variable called "found" stays true, so it doesn't disappear if the mouse moves away. While the mouse is held down the key follows it, and when it's released close to the door knob, the door opens. I wanted the player to explore the scene with the mouse instead of just clicking, so they notice all the objects I drew.
 
+The door opening was the part I thought would be hard. The trick is to move to the left edge of the door, shrink it with scale(1 - doorOpen, 1), and move back, so the door narrows like it's swinging on a hinge, while all my original coordinates stay the same. A "doorOpen" variable goes from 0 to 1 a little more every frame, and when it reaches 1 the program calls "generateDream()" and resets the door. 
 
-![Website Preview](assets/images)
+The biggest bug of the week was that only the door appeared after I added this part. I had added a push() in drawDoor() without a matching pop(), so the translate(1000, 760) and the scale(1.2) were never undone. Everything drawn afterwards, including the objects and the key, ended up far off the canvas. It was hard to find, because the mistake was in the door but the problem showed up in everything else. It was a good reminder that every push() needs its own pop(), and that a missing one can break things in a completely different part of the code.
+
+I also rewrote all the comments in my script so that every variable and function explains what it does. I added a description of the whole project at the top, and a short description for each drawing function. It was useful to go back through everything I wrote and describe it plainly, because it showed me how the program is organized, the data comes from the JSON, "generateDream()" picks the pieces, "draw()" layers them from back to front, and each object has its own function.
+
+Finally, I worked on the page around the canvas. The decorative font was joining the "oo" in "Door" and distorting the "Th", because of ligatures, so I turned them off in the CSS. On small screens the title was displayed in two lines and looked off-center, so I added "text-align: center" to "h1" and "h2" in my css. I also learned that letter-spacing adds space after the last letter too, which pushes the text slightly to the left, so I balanced it with a matching padding-left. These are small details, but they change how polished the project feels when someone opens it.
+
+What I find difficult is knowing when to stop adding things. Every time something works, I think of another idea, but the simple versions were the ones that worked best. Next I want to test the whole game on a smaller screen and make sure the key and the door still work well there.
+
+![Website Preview](assets/images/finalWeek4.png)
