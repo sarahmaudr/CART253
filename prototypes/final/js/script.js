@@ -25,6 +25,12 @@ let dreams = null;
 // Stores the dream currently displayed on the canvas
 let currentDream = null;
 
+// The hidden key 
+let hiddenKey = { x: 0, y: 0, found: false, dragging: false };
+
+// The door knob 
+let doorKnob = { x: 1048, y: 640 };
+
 /**
  * Loads the dreams from the JSON file.
  */
@@ -61,6 +67,12 @@ function generateDream() {
         object3: random(dreams.objects3),
         decor: decor,
     };
+
+    // Hide the key somewhere new
+    hiddenKey.x = random(100, 1900);
+    hiddenKey.y = random(100, 600);
+    hiddenKey.found = false;
+    hiddenKey.dragging = false;
 }
 
 /**
@@ -84,6 +96,13 @@ function draw() {
     translate(width / 2, 350 + sin(frameCount * 0.03) * 12);
     drawObject(currentDream);
     pop();
+
+    // The key follows the mouse while it is held
+    if (hiddenKey.dragging) {
+        hiddenKey.x = mouseX;
+        hiddenKey.y = mouseY;
+    }
+    drawKey();
 }
 
 /**
@@ -749,3 +768,25 @@ function drawMirror(x, y, s = 1) {
     pop();
 }
 
+/**
+ * The key only appears when the mouse is close (or once it has been found)
+ */
+function drawKey() {
+    let d = dist(mouseX, mouseY, hiddenKey.x, hiddenKey.y);
+
+    if (d < 120 || hiddenKey.found) {
+        push();
+        // Ring
+        noFill();
+        stroke("#d4af37");
+        strokeWeight(6);
+        ellipse(hiddenKey.x - 20, hiddenKey.y, 25, 25);
+        // Shaft and teeth
+        noStroke();
+        fill("#d4af37");
+        rect(hiddenKey.x - 8, hiddenKey.y - 3, 45, 6);
+        rect(hiddenKey.x + 25, hiddenKey.y + 3, 5, 10);
+        rect(hiddenKey.x + 34, hiddenKey.y + 3, 5, 7);
+        pop();
+    }
+}
