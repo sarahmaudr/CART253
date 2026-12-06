@@ -105,11 +105,21 @@ function draw() {
     drawKey();
 }
 
-/**
- * Generates a new random dream when the mouse is clicked. (this is temporary)
- */
 function mousePressed() {
-    generateDream();
+    // Grab the key if the mouse is on it
+    if (dist(mouseX, mouseY, hiddenKey.x, hiddenKey.y) < 40) {
+        hiddenKey.found = true;
+        hiddenKey.dragging = true;
+    }
+}
+
+function mouseReleased() {
+    hiddenKey.dragging = false;
+
+    // If the key is dropped on the door knob, start a new dream
+    if (dist(hiddenKey.x, hiddenKey.y, doorKnob.x, doorKnob.y) < 40) {
+        generateDream();
+    }
 }
 
 /**
@@ -784,7 +794,7 @@ function drawKey() {
         // Shaft and teeth
         noStroke();
         fill("#d4af37");
-        rect(hiddenKey.x - 8, hiddenKey.y - 3, 45, 6);
+        rect(hiddenKey.x - 8, hiddenKey.y - 3, 50, 6);
         rect(hiddenKey.x + 25, hiddenKey.y + 3, 5, 10);
         rect(hiddenKey.x + 34, hiddenKey.y + 3, 5, 7);
         pop();
