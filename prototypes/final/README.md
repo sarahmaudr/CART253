@@ -8,7 +8,7 @@ Sarah-Maude Roy
 
 A golden key is hidden somewhere in every dream. Find it, and drag it to the door to move on to the next one.
 
-![Website Preview](assets/images/newBanner.png)
+![Website Preview](assets/images/newNewBanner.png)
 - [Running Prototype](https://sarahmaudr.github.io/CART253/prototypes/final)
 - [Code Repository](https://github.com/sarahmaudr/CART253/blob/main/prototypes/final/js/script.js)
 
